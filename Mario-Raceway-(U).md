@@ -1,4 +1,4 @@
-## Segment 6 file:
+### Segment 6 file:
 
 Segment 6 is MIO0 encoded
 
@@ -20,7 +20,7 @@ Segment 6 is MIO0 encoded
 |0x9570|0x9650|Object list: trees|
 |0x9650|0x97F8|Surface map table|
   
-## Segment 9:
+### Segment 9:
 
 Segment 9 is not MIO0 encoded
 
@@ -29,17 +29,17 @@ Segment 9 is not MIO0 encoded
 |0x0000|0x01F0|Texture file list|
 |0x01F0|0x0300|Section+direction table|
 
-## Section+Direction table
+### Section+Direction table
 The table has 17 sections.
 
-The segment address for the table is hardcoded as follows:
+The segment address for the table (09:0001F0) is hardcoded as follows:
 ```
 ROM       RAM          Opcode     Instruction
 0xFBE0C   0x802927FC   3C040900:  lui a0, 0x0900
 0xFBE20   0x80292810   248401F0:  addiu a0, a0, 0x01F0
 ```
 
-## Final display list order
+### Final display list order
 The game renders the level in the following order:
 1. **07003508** (_all_billboards__)
 2. **07003240** (billboard_1and2__)
@@ -100,3 +100,109 @@ ROM       RAM          Opcode     Instruction
 0xFBF00   0x802928F0   3C0D0700:  lui t5, 0x0700
 0xFBF04   0x802928F4   35AD0160:  ori t5, t5, 0x0160
 ```
+
+## Special level objects
+
+### Rotating sign
+There are two rotating signs. The rotating signs are treated as an object, but the coordinates for each are hardcoded:
+
+
+**Sign 1 X (150 0x43160000)**
+```
+ROM        RAM          Opcode     Instruction
+0x1071FC   0x8029DBEC   3C054316:  lui a1, 0x4316
+```
+
+**Sign 1 Y (-1300 0xC4A28000)**
+```
+ROM        RAM          Opcode     Instruction
+0x1071F0   0x8029DBE0   3C07C4A2:  lui a3, 0xC4A2
+0x1071F4   0x8029DBE4   34E78000:  ori a3, a3, 0x8000
+```
+
+**Sign 1 Z (40 0x42200000)**
+```
+ROM        RAM          Opcode     Instruction
+0x107204   0x8029DBF4   3C064220:  lui a2, 0x4220
+```
+
+**Sign 2 X (2520 0x451d8000)**
+```
+ROM        RAM          Opcode     Instruction
+0x107230   0x8029DC20   3C05451D:  lui a1, 0x451D
+0x107234   0x8029DC24   34A58000:  ori a1, a1, 0x8000
+```
+
+**Sign 2 Y (1240 0x449b0000)**
+```
+ROM        RAM          Opcode     Instruction
+0x107244   0x8029DC34   3C07449B:  lui a3, 0x449B
+```
+
+**Sign 2 Z (0 0x00000000)**
+```
+ROM        RAM          Opcode     Instruction
+0x10723C   0x8029DC2C   24060000:  addiu a2, r0, 0
+```
+
+### Trees
+Trees have a display list and vertices contained in segment 6. The texture is located at 03:009000. 
+
+Segment 6 also has a list of coordinates of where to put the trees in the level. The segment address for this list (06:009570) is hardcoded:
+```
+ROM        RAM          Opcode     Instruction
+0x1071CC   0x8029DBBC   3C040601:  lui a0, 0x0601
+0x1071D4   0x8029DBC4   24849570:  addiu a0, a0, -0x6a90
+```
+
+TODO: find tree dlist hardcode addrs
+
+
+### Piranha plants
+Piranha plants are rendered from a display list in segment 6. The texture is animated from a bank of textures starting at (XXXXX). The textures are in the YYYY format. 
+
+The segment address for where to find the plants's display list (06006990) is hardcoded:
+```
+ROM        RAM          Opcode     Instruction
+0x101C78   0x80298668   3C0F0600:  lui t7, 0x0600
+0x101C7C   0x8029866C   25EF6990:  ori t7, t7, 0x6990
+```
+
+Segment 6 also has a list of coordinates of where to put the plants in the level. The segment address for this list (06:009518) is hardcoded:
+```
+ROM        RAM          Opcode     Instruction
+0x1071D8   0x8029DBC8   3C040601:  lui a0, 0x0601
+0x1071E0   0x8029DBD0   24849518:  addiu a0, a0, -0x6ae8
+```
+
+### Item boxes
+Segment 6 has a list of coordinates of where to put the item boxes in the level. The segment address for this list (06:009498) is hardcoded:
+```
+ROM        RAM          Opcode     Instruction
+0x1071E4   0x8029DBD4   3C040601:  lui a0, 0x0601
+0x1071EC   0x8029DBDC   24849498:  addiu a0, a0, -0x6b68
+```
+
+The 4th value in the coordinates varies between 0 and 2. The purpose of this value is unknown.
+
+## Surface map 
+The segment address for the surface map (06:009650) is hardcoded:
+```
+ROM       RAM          Opcode     Instruction
+0xFF484   0x80295E74   3C040601:  lui a0, 0x0601
+0xFF48C   0x80295E7C   24849650:  addiu a0, a0, -0x69b0
+```
+
+Before processing that table the game processes the display list for the full big mushroom (07:001140). This is hardcoded at
+```
+ROM       RAM          Opcode     Instruction
+0xFF44C   0x80295E3C   3C040700:  lui a0, 0x0700
+0xFF454   0x80295E44   34841140:  addiu a0, a0, 0x1140
+```
+
+## Pipe
+TODO: High/low poly, how it picks which version, unused(?) capped version
+
+
+TODO: Check if the li instructions are actually lui, ori
+
