@@ -29,7 +29,7 @@ Segment 9 is not MIO0 encoded
 |0x0000|0x01F0|Texture file list|
 |0x01F0|0x0300|Section+direction table|
 
-### Section+Direction table
+## Section+Direction table
 The table has 17 sections.
 
 The segment address for the table (09:0001F0) is hardcoded as follows:
@@ -39,7 +39,7 @@ ROM       RAM          Opcode     Instruction
 0xFBE20   0x80292810   248401F0:  addiu a0, a0, 0x01F0
 ```
 
-### Final display list order
+## Final display list order
 The game renders the level in the following order:
 1. **07003508** (_all_billboards__)
 2. **07003240** (billboard_1and2__)
@@ -145,8 +145,34 @@ ROM        RAM          Opcode     Instruction
 0x10723C   0x8029DC2C   24060000:  addiu a2, r0, 0
 ```
 
+The sign's dlist draws the sign at the origin. The game adds a matrix transform before this dlist which translates and rotates the vertices to be in the correct location.
+
+TODO: Detail the pieces in the display list
+
+The sign's main dlist (06:009330) is hardcoded:
+```
+ROM        RAM          Opcode     Instruction
+0x10C0B4   0x802A2AA4   3C0A0601:  lui t2, 0x0601
+0x10C0B8   0x802A2AA8   254A9330:  ori t2, t2, 0x9330
+```
+
 ### Trees
-Trees have a display list and vertices contained in segment 6. The texture is located at 03:009000. 
+Trees have a display list and vertices contained in segment 6. The texture is located at 03:009000. This address is coded in the display list:
+```
+06:006AA8: FD500000 03009000
+```
+
+The display list draws a rectangle based at the origin. The vertices for this rectangle are located at (06:006A28). That address is coded in the display list:
+```
+06:006AE0: 0400103F 06006A28
+```
+
+The segment address for the tree dlist (06:006A68) is hardcoded:
+```
+ROM        RAM          Opcode     Instruction
+0x1028D8   0x802992C8   3C180600:  lui t8, 0x0600
+0x1028F0   0x802992E0   27186A68:  addiu t8, t8, 0x6A68
+```
 
 Segment 6 also has a list of coordinates of where to put the trees in the level. The segment address for this list (06:009570) is hardcoded:
 ```
@@ -155,11 +181,16 @@ ROM        RAM          Opcode     Instruction
 0x1071D4   0x8029DBC4   24849570:  addiu a0, a0, -0x6a90
 ```
 
-TODO: find tree dlist hardcode addrs
-
-
 ### Piranha plants
-Piranha plants are rendered from a display list in segment 6. The texture is animated from a bank of textures starting at (XXXXX). The textures are in the YYYY format. 
+Piranha plants are rendered from a display list in segment 6. The texture is animated from a bank of textures starting at (XXXXX). The textures are in the YYYY format which require a palette. This palette is loaded from segment 6. The segment address for the palette (06:006750) is coded in the dlist:
+```
+06:0069D8: FD100000 06006750
+```
+
+The display list draws a rectangle based at the origin. The vertices for this rectangle are located at (06:006950). That address is coded in the display list:
+```
+06:006A08: 0400103F 06006950
+```
 
 The segment address for where to find the plants's display list (06006990) is hardcoded:
 ```
@@ -174,6 +205,9 @@ ROM        RAM          Opcode     Instruction
 0x1071D8   0x8029DBC8   3C040601:  lui a0, 0x0601
 0x1071E0   0x8029DBD0   24849518:  addiu a0, a0, -0x6ae8
 ```
+
+
+TODO: Where is the texture hardcoded, where is the timer? where does it choose the final texture,
 
 ### Item boxes
 Segment 6 has a list of coordinates of where to put the item boxes in the level. The segment address for this list (06:009498) is hardcoded:
@@ -192,6 +226,7 @@ ROM       RAM          Opcode     Instruction
 0xFF484   0x80295E74   3C040601:  lui a0, 0x0601
 0xFF48C   0x80295E7C   24849650:  addiu a0, a0, -0x69b0
 ```
+TODO: Document what seg 7 lists are included here and what they are tagged as
 
 Before processing that table the game processes the display list for the full big mushroom (07:001140). This is hardcoded at
 ```
