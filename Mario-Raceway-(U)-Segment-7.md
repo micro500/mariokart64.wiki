@@ -93,83 +93,83 @@
 |07:003388|07:003460|0x11BC|0x1201|Billboard (Shot)||
 |07:003460|07:003508|0x1201|0x1228|Billboard (Yoshi)||
 |07:003508|07:003530|0x1228|0x1235|Billboard group 2|07:003460 - Billboard (Yoshi)<br>07:003388 - Billboard (Shot)<br>07:0032F0 - Billboard (Mario Star)<br>07:003258 - Billboard (Nintendo)<br>|
-|07:003530|07:0035A8|0x1235|0x1253|Grass 11 (low poly)||
-|07:0035A8|07:003630|0x1253|0x127B|Grass 10 (low poly)||
-|07:003630|07:0036B0|0x127B|0x12A0|Grass 12 (low poly)||
-|07:0036B0|07:003728|0x12A0|0x12C0|Grass 14 (low poly)||
-|07:003728|07:003798|0x12C0|0x12D9|Grass 17 (low poly)||
-|07:003798|07:003818|0x12D9|0x12FC|Grass 19 (low poly)||
-|07:003818|07:0038B8|0x12FC|0x1331|Grass 13 (low poly)||
-|07:0038B8|07:003950|0x1331|0x1363|Grass 7 (low poly)||
-|07:003950|07:0039E8|0x1363|0x1395|Grass 1 (low poly)||
-|07:0039E8|07:003AB8|0x1395|0x13E4|Grass 2 (low poly)||
-|07:003AB8|07:003BB0|0x13E4|0x144C|Grass 3 (low poly)||
-|07:003BB0|07:003C28|0x144C|0x146A|Grass 4 (low poly)||
-|07:003C28|07:003CD8|0x146A|0x14A9|Grass 5 (low poly)||
-|07:003CD8|07:003D50|0x14A9|0x14C9|Grass 6 (low poly)||
-|07:003D50|07:003E00|0x14C9|0x1508|Grass 16 (low poly)||
-|07:003E00|07:003E78|0x1508|0x1526|Grass 26 (low poly)||
-|07:003E78|07:003EF8|0x1526|0x1549|Grass 28 (low poly)||
-|07:003EF8|07:003F80|0x1549|0x1571|Grass 27 (low poly)||
-|07:003F80|07:004028|0x1571|0x15A9|Grass 30 (low poly)||
-|07:004028|07:0040D8|0x15A9|0x15E8|Grass 31 (low poly)||
-|07:0040D8|07:004188|0x15E8|0x1627|Grass 32 (low poly)||
-|07:004188|07:004210|0x1627|0x164F|Grass 33 (low poly)||
-|07:004210|07:004290|0x164F|0x1674|Grass 25 (low poly)||
-|07:004290|07:004348|0x1674|0x16B8|Grass 18 (low poly)||
-|07:004348|07:0043C0|0x16B8|0x16D8|Grass 20 (low poly)||
-|07:0043C0|07:004458|0x16D8|0x1708|Grass 21 (low poly)||
-|07:004458|07:0044C0|0x1708|0x171E|Grass 22 (low poly)||
-|07:0044C0|07:004540|0x171E|0x1741|Grass 23 (low poly)||
-|07:004540|07:0045B0|0x1741|0x175C|Grass 24 (low poly)||
-|07:0045B0|07:0046A0|0x175C|0x17B4|Not road (low poly)|07:004540 - Grass 24 (low poly)<br>07:0044C0 - Grass 23 (low poly)<br>07:004458 - Grass 22 (low poly)<br>07:0043C0 - Grass 21 (low poly)<br>07:004348 - Grass 20 (low poly)<br>07:004290 - Grass 18 (low poly)<br>07:004210 - Grass 25 (low poly)<br>07:004188 - Grass 33 (low poly)<br>07:0040D8 - Grass 32 (low poly)<br>07:004028 - Grass 31 (low poly)<br>07:003F80 - Grass 30 (low poly)<br>07:003EF8 - Grass 27 (low poly)<br>07:003E78 - Grass 28 (low poly)<br>07:003E00 - Grass 26 (low poly)<br>07:003D50 - Grass 16 (low poly)<br>07:003CD8 - Grass 6 (low poly)<br>07:003C28 - Grass 5 (low poly)<br>07:003BB0 - Grass 4 (low poly)<br>07:003AB8 - Grass 3 (low poly)<br>07:0039E8 - Grass 2 (low poly)<br>07:003950 - Grass 1 (low poly)<br>07:0038B8 - Grass 7 (low poly)<br>07:003818 - Grass 13 (low poly)<br>07:003798 - Grass 19 (low poly)<br>07:003728 - Grass 17 (low poly)<br>07:0036B0 - Grass 14 (low poly)<br>07:003630 - Grass 12 (low poly)<br>07:0035A8 - Grass 10 (low poly)<br>07:003530 - Grass 11 (low poly)<br>|
-|07:0046A0|07:004780|0x17B4|0x180D|Grass 18 (high poly)||
-|07:004780|07:004870|0x180D|0x1870|Grass 16 (high poly)||
-|07:004870|07:004950|0x1870|0x18CB|Grass 13 (high poly)||
-|07:004950|07:0049E8|0x18CB|0x18F9|Grass 19 (high poly)||
-|07:0049E8|07:004A68|0x18F9|0x191E|Grass 17 (high poly)||
-|07:004A68|07:004AD8|0x191E|0x1937|OOB 2 ||
-|07:004AD8|07:004B50|0x1937|0x1957|Grass 15 (low poly)||
-|07:004B50|07:004BB8|0x1957|0x196D|OOB 13 ||
-|07:004BB8|07:004C28|0x196D|0x1986|OOB 1 ||
-|07:004C28|07:004CB8|0x1986|0x19B3|Grass 8 (low poly)||
-|07:004CB8|07:004D48|0x19B3|0x19E0|OOB 3 ||
-|07:004D48|07:004E20|0x19E0|0x1A34|Grass 14 (high poly)||
-|07:004E20|07:004EE8|0x1A34|0x1A84|Grass 5 (high poly)||
-|07:004EE8|07:004F90|0x1A84|0x1ABE|Grass 4 (high poly)||
-|07:004F90|07:0050E8|0x1ABE|0x1B5C|Grass 3 (high poly)||
-|07:0050E8|07:005218|0x1B5C|0x1BE1|Grass 2 (high poly)||
-|07:005218|07:0052B8|0x1BE1|0x1C18|Grass 1 (high poly)||
-|07:0052B8|07:005368|0x1C18|0x1C57|Grass 6 (high poly)||
-|07:005368|07:005408|0x1C57|0x1C8C|Grass 12 (high poly)||
-|07:005408|07:0054B0|0x1C8C|0x1CC4|Grass 10 (high poly)||
-|07:0054B0|07:005550|0x1CC4|0x1CF9|Grass 11 (high poly)||
-|07:005550|07:005608|0x1CF9|0x1D3D|Grass 9 (high poly)||
-|07:005608|07:0056F0|0x1D3D|0x1D99|Grass 7 (high poly)||
-|07:0056F0|07:005768|0x1D99|0x1DB9|OOB 5||
-|07:005768|07:005870|0x1DB9|0x1E25|Grass 32 (high poly)||
-|07:005870|07:005970|0x1E25|0x1E8E|Grass 31 (high poly)||
-|07:005970|07:005A48|0x1E8E|0x1EE4|Grass 30 (high poly)||
-|07:005A48|07:005AE0|0x1EE4|0x1F12|Grass 29 (low poly)||
-|07:005AE0|07:005BC8|0x1F12|0x1F70|Grass 27 (high poly)||
-|07:005BC8|07:005C80|0x1F70|0x1FB2|Grass 33 (high poly)||
-|07:005C80|07:005CE8|0x1FB2|0x1FC6|OOB 7||
-|07:005CE8|07:005D70|0x1FC6|0x1FEE|OOB 4||
-|07:005D70|07:005DF0|0x1FEE|0x2011|OOB 12||
-|07:005DF0|07:005E58|0x2011|0x2025|OOB 11||
-|07:005E58|07:005ED0|0x2025|0x2043|OOB 10||
-|07:005ED0|07:005F88|0x2043|0x2085|Grass 28 (high poly)||
-|07:005F88|07:006068|0x2085|0x20DC|Grass 23 (high poly)||
-|07:006068|07:0060F0|0x20DC|0x2106|Grass 21 2 (high poly)||
-|07:0060F0|07:006198|0x2106|0x2140|Grass 21 1 (high poly)||
-|07:006198|07:006240|0x2140|0x217C|Grass 20 (high poly)||
-|07:006240|07:0062A0|0x217C|0x218B|OOB 6||
-|07:0062A0|07:006308|0x218B|0x21A1|OOB 8||
-|07:006308|07:0063B0|0x21A1|0x21D9|Grass 26 (high poly)||
-|07:0063B0|07:006490|0x21D9|0x2230|Grass 25 (high poly)||
-|07:006490|07:006528|0x2230|0x225E|Grass 24 (high poly)||
-|07:006528|07:006598|0x225E|0x2277|OOB 9 ||
-|07:006598|07:006710|0x2277|0x2302|Not road (high poly)|07:006528 - OOB 9 <br>07:006490 - Grass 24 (high poly)<br>07:0063B0 - Grass 25 (high poly)<br>07:006308 - Grass 26 (high poly)<br>07:0062A0 - OOB 8<br>07:006240 - OOB 6<br>07:006198 - Grass 20 (high poly)<br>07:0060F0 - Grass 21 1 (high poly)<br>07:006068 - Grass 21 2 (high poly)<br>07:005F88 - Grass 23 (high poly)<br>07:005ED0 - Grass 28 (high poly)<br>07:005E58 - OOB 10<br>07:005DF0 - OOB 11<br>07:005D70 - OOB 12<br>07:005CE8 - OOB 4<br>07:005C80 - OOB 7<br>07:005BC8 - Grass 33 (high poly)<br>07:005AE0 - Grass 27 (high poly)<br>07:005A48 - Grass 29 (low poly)<br>07:005970 - Grass 30 (high poly)<br>07:005870 - Grass 31 (high poly)<br>07:005768 - Grass 32 (high poly)<br>07:0056F0 - OOB 5<br>07:005608 - Grass 7 (high poly)<br>07:005550 - Grass 9 (high poly)<br>07:0054B0 - Grass 11 (high poly)<br>07:005408 - Grass 10 (high poly)<br>07:005368 - Grass 12 (high poly)<br>07:0052B8 - Grass 6 (high poly)<br>07:005218 - Grass 1 (high poly)<br>07:0050E8 - Grass 2 (high poly)<br>07:004F90 - Grass 3 (high poly)<br>07:004EE8 - Grass 4 (high poly)<br>07:004E20 - Grass 5 (high poly)<br>07:004D48 - Grass 14 (high poly)<br>07:004CB8 - OOB 3 <br>07:004C28 - Grass 8 (low poly)<br>07:004BB8 - OOB 1 <br>07:004B50 - OOB 13 <br>07:004AD8 - Grass 15 (low poly)<br>07:004A68 - OOB 2 <br>07:0049E8 - Grass 17 (high poly)<br>07:004950 - Grass 19 (high poly)<br>07:004870 - Grass 13 (high poly)<br>07:004780 - Grass 16 (high poly)<br>07:0046A0 - Grass 18 (high poly)<br>|
+|07:003530|07:0035A8|0x1235|0x1253|Stripped grass (low poly)||
+|07:0035A8|07:003630|0x1253|0x127B|Yellow grass (low poly)||
+|07:003630|07:0036B0|0x127B|0x12A0|Yellow grass (low poly)||
+|07:0036B0|07:003728|0x12A0|0x12C0|Yellow grass (low poly)||
+|07:003728|07:003798|0x12C0|0x12D9|Yellow grass (low poly)||
+|07:003798|07:003818|0x12D9|0x12FC|Yellow grass (low poly)||
+|07:003818|07:0038B8|0x12FC|0x1331|Stripped grass (low poly)||
+|07:0038B8|07:003950|0x1331|0x1363|Yellow grass (low poly)||
+|07:003950|07:0039E8|0x1363|0x1395|Yellow grass (low poly)||
+|07:0039E8|07:003AB8|0x1395|0x13E4|Yellow grass (low poly)||
+|07:003AB8|07:003BB0|0x13E4|0x144C|Stripped grass (low poly)||
+|07:003BB0|07:003C28|0x144C|0x146A|Yellow grass (low poly)||
+|07:003C28|07:003CD8|0x146A|0x14A9|Stripped grass (low poly)||
+|07:003CD8|07:003D50|0x14A9|0x14C9|Yellow grass (low poly)||
+|07:003D50|07:003E00|0x14C9|0x1508|Stripped grass (low poly)||
+|07:003E00|07:003E78|0x1508|0x1526|Dirt (low poly)||
+|07:003E78|07:003EF8|0x1526|0x1549|Dirt (low poly)||
+|07:003EF8|07:003F80|0x1549|0x1571|Yellow grass (low poly)||
+|07:003F80|07:004028|0x1571|0x15A9|Yellow grass (low poly)||
+|07:004028|07:0040D8|0x15A9|0x15E8|Yellow grass (low poly)||
+|07:0040D8|07:004188|0x15E8|0x1627|Yellow grass (low poly)||
+|07:004188|07:004210|0x1627|0x164F|Yellow grass (low poly)||
+|07:004210|07:004290|0x164F|0x1674|Yellow grass (low poly)||
+|07:004290|07:004348|0x1674|0x16B8|Yellow grass (low poly)||
+|07:004348|07:0043C0|0x16B8|0x16D8|Yellow grass (low poly)||
+|07:0043C0|07:004458|0x16D8|0x1708|Yellow grass (low poly)||
+|07:004458|07:0044C0|0x1708|0x171E|Dirt (low poly)||
+|07:0044C0|07:004540|0x171E|0x1741|Dirt (low poly)||
+|07:004540|07:0045B0|0x1741|0x175C|Dirt (low poly)||
+|07:0045B0|07:0046A0|0x175C|0x17B4|Not road (low poly)|07:004540 - Dirt (low poly)<br>07:0044C0 - Dirt (low poly)<br>07:004458 - Dirt (low poly)<br>07:0043C0 - Yellow grass (low poly)<br>07:004348 - Yellow grass (low poly)<br>07:004290 - Yellow grass (low poly)<br>07:004210 - Yellow grass (low poly)<br>07:004188 - Yellow grass (low poly)<br>07:0040D8 - Yellow grass (low poly)<br>07:004028 - Yellow grass (low poly)<br>07:003F80 - Yellow grass (low poly)<br>07:003EF8 - Yellow grass (low poly)<br>07:003E78 - Dirt (low poly)<br>07:003E00 - Dirt (low poly)<br>07:003D50 - Stripped grass (low poly)<br>07:003CD8 - Yellow grass (low poly)<br>07:003C28 - Stripped grass (low poly)<br>07:003BB0 - Yellow grass (low poly)<br>07:003AB8 - Stripped grass (low poly)<br>07:0039E8 - Yellow grass (low poly)<br>07:003950 - Yellow grass (low poly)<br>07:0038B8 - Yellow grass (low poly)<br>07:003818 - Stripped grass (low poly)<br>07:003798 - Yellow grass (low poly)<br>07:003728 - Yellow grass (low poly)<br>07:0036B0 - Yellow grass (low poly)<br>07:003630 - Yellow grass (low poly)<br>07:0035A8 - Yellow grass (low poly)<br>07:003530 - Stripped grass (low poly)<br>|
+|07:0046A0|07:004780|0x17B4|0x180D|Yellow grass (high poly)||
+|07:004780|07:004870|0x180D|0x1870|Stripped grass (high poly)||
+|07:004870|07:004950|0x1870|0x18CB|Stripped grass (high poly)||
+|07:004950|07:0049E8|0x18CB|0x18F9|Yellow grass (high poly)||
+|07:0049E8|07:004A68|0x18F9|0x191E|Yellow grass (high poly)||
+|07:004A68|07:004AD8|0x191E|0x1937|Stripped grass ||
+|07:004AD8|07:004B50|0x1937|0x1957|Stripped grass ||
+|07:004B50|07:004BB8|0x1957|0x196D|Stripped grass (high poly)||
+|07:004BB8|07:004C28|0x196D|0x1986|Stripped grass (high poly)||
+|07:004C28|07:004CB8|0x1986|0x19B3|Stripped grass ||
+|07:004CB8|07:004D48|0x19B3|0x19E0|Stripped grass ||
+|07:004D48|07:004E20|0x19E0|0x1A34|Yellow grass (high poly)||
+|07:004E20|07:004EE8|0x1A34|0x1A84|Stripped grass (high poly)||
+|07:004EE8|07:004F90|0x1A84|0x1ABE|Yellow grass (high poly)||
+|07:004F90|07:0050E8|0x1ABE|0x1B5C|Stripped grass (high poly)||
+|07:0050E8|07:005218|0x1B5C|0x1BE1|Yellow grass (high poly)||
+|07:005218|07:0052B8|0x1BE1|0x1C18|Yellow grass (high poly)||
+|07:0052B8|07:005368|0x1C18|0x1C57|Yellow grass (high poly)||
+|07:005368|07:005408|0x1C57|0x1C8C|Yellow grass (high poly)||
+|07:005408|07:0054B0|0x1C8C|0x1CC4|Yellow grass (high poly)||
+|07:0054B0|07:005550|0x1CC4|0x1CF9|Stripped grass (high poly)||
+|07:005550|07:005608|0x1CF9|0x1D3D|Stripped grass (high poly)||
+|07:005608|07:0056F0|0x1D3D|0x1D99|Yellow grass (high poly)||
+|07:0056F0|07:005768|0x1D99|0x1DB9|Stripped grass ||
+|07:005768|07:005870|0x1DB9|0x1E25|Yellow grass (high poly)||
+|07:005870|07:005970|0x1E25|0x1E8E|Yellow grass (high poly)||
+|07:005970|07:005A48|0x1E8E|0x1EE4|Yellow grass (high poly)||
+|07:005A48|07:005AE0|0x1EE4|0x1F12|Yellow grass (high poly)||
+|07:005AE0|07:005BC8|0x1F12|0x1F70|Yellow grass (high poly)||
+|07:005BC8|07:005C80|0x1F70|0x1FB2|Yellow grass (high poly)||
+|07:005C80|07:005CE8|0x1FB2|0x1FC6|Stripped grass ||
+|07:005CE8|07:005D70|0x1FC6|0x1FEE|Stripped grass ||
+|07:005D70|07:005DF0|0x1FEE|0x2011|Stripped grass ||
+|07:005DF0|07:005E58|0x2011|0x2025|Green grass ||
+|07:005E58|07:005ED0|0x2025|0x2043|Green grass ||
+|07:005ED0|07:005F88|0x2043|0x2085|Dirt (high poly)||
+|07:005F88|07:006068|0x2085|0x20DC|Dirt (high poly)||
+|07:006068|07:0060F0|0x20DC|0x2106|Yellow grass (high poly)||
+|07:0060F0|07:006198|0x2106|0x2140|Yellow grass (high poly)||
+|07:006198|07:006240|0x2140|0x217C|Yellow grass (high poly)||
+|07:006240|07:0062A0|0x217C|0x218B|Stripped grass ||
+|07:0062A0|07:006308|0x218B|0x21A1|Stripped grass ||
+|07:006308|07:0063B0|0x21A1|0x21D9|Dirt (high poly)||
+|07:0063B0|07:006490|0x21D9|0x2230|Yellow grass (high poly)||
+|07:006490|07:006528|0x2230|0x225E|Dirt (high poly)||
+|07:006528|07:006598|0x225E|0x2277|Stripped grass ||
+|07:006598|07:006710|0x2277|0x2302|Not road (high poly)|07:006528 - Stripped grass <br>07:006490 - Dirt (high poly)<br>07:0063B0 - Yellow grass (high poly)<br>07:006308 - Dirt (high poly)<br>07:0062A0 - Stripped grass <br>07:006240 - Stripped grass <br>07:006198 - Yellow grass (high poly)<br>07:0060F0 - Yellow grass (high poly)<br>07:006068 - Yellow grass (high poly)<br>07:005F88 - Dirt (high poly)<br>07:005ED0 - Dirt (high poly)<br>07:005E58 - Green grass <br>07:005DF0 - Green grass <br>07:005D70 - Stripped grass <br>07:005CE8 - Stripped grass <br>07:005C80 - Stripped grass <br>07:005BC8 - Yellow grass (high poly)<br>07:005AE0 - Yellow grass (high poly)<br>07:005A48 - Yellow grass (high poly)<br>07:005970 - Yellow grass (high poly)<br>07:005870 - Yellow grass (high poly)<br>07:005768 - Yellow grass (high poly)<br>07:0056F0 - Stripped grass <br>07:005608 - Yellow grass (high poly)<br>07:005550 - Stripped grass (high poly)<br>07:0054B0 - Stripped grass (high poly)<br>07:005408 - Yellow grass (high poly)<br>07:005368 - Yellow grass (high poly)<br>07:0052B8 - Yellow grass (high poly)<br>07:005218 - Yellow grass (high poly)<br>07:0050E8 - Yellow grass (high poly)<br>07:004F90 - Stripped grass (high poly)<br>07:004EE8 - Yellow grass (high poly)<br>07:004E20 - Stripped grass (high poly)<br>07:004D48 - Yellow grass (high poly)<br>07:004CB8 - Stripped grass <br>07:004C28 - Stripped grass <br>07:004BB8 - Stripped grass (high poly)<br>07:004B50 - Stripped grass (high poly)<br>07:004AD8 - Stripped grass <br>07:004A68 - Stripped grass <br>07:0049E8 - Yellow grass (high poly)<br>07:004950 - Yellow grass (high poly)<br>07:004870 - Stripped grass (high poly)<br>07:004780 - Stripped grass (high poly)<br>07:0046A0 - Yellow grass (high poly)<br>|
 |07:006710|07:0068B0|0x2302|0x23CF|Pipe (closed) (low poly)||
 |07:0068B0|07:0068C0|0x23CF|0x23D3|Pipe (closed) (low poly) (2)|07:006710 - Pipe (closed) (low poly)<br>|
 |07:0068C0|07:006928|0x23D3|0x23F8|Everything|07:0068B0 - Pipe (closed) (low poly) (2)<br>07:006598 - Not road (high poly)<br>07:0045B0 - Not road (low poly)<br>07:003508 - Billboard group 2<br>07:003240 - Billboard group 1 (Luigi's and Koopa Air)<br>07:003050 - Audience box, back of brick walls (2)<br>07:002D68 - Pipe (low poly)<br>07:002A28 - All brick walls<br>07:001B28 - All track<br>07:0014A0 - Audience<br>07:001140 - Big mushroom<br>07:0008E8 - Pipe (high poly)<br>|
