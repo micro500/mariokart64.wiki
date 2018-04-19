@@ -32,6 +32,40 @@ Segment 9 is not MIO0 encoded
 |0x0000|0x01F0|Texture file list|
 |0x01F0|0x0300|Section+direction table|
 
+|Pointer|Rom addr|File size|Texture size|Seg5 Addr|Name|
+|---|---|---|---|---|---|
+|0F001080|0x642FF0|0x149|0x800|05:000000|Checkerboard|
+|0F00422C|0x64619C|0x124|0x800|05:000800|Gray gradient|
+|0F006798|0x648708|0x125|0x800|05:001000|Pipe|
+|0F009BF0|0x64BB60|0x169|0x800|05:001800|Fence|
+|0F00D498|0x64F408|0x5DE|0x800|05:002000|Green Grass|
+|0F00C5C4|0x64E534|0x23F|0x800|05:002800|Striped grass|
+|0F00EEFC|0x650E6C|0x19E|0x800|05:003000|Flag|
+|0F022020|0x663F90|0x122|0x800|05:003800|Mushroom base|
+|0F022334|0x6642A4|0x162|0x800|05:004000|Mushroom top|
+|0F022144|0x6640B4|0x1EF|0x800|05:004800|Mushroom underneath|
+|0F02584C|0x6677BC|0x1F8|0x800|05:005000|Yellow grass|
+|0F026588|0x6684F8|0x10D|0x800|05:005800|Billboard post|
+|0F029D78|0x66BCE8|0x287|0x1000|05:006000|Luigi’s billboard (left half)|
+|0F02A000|0x66BF70|0x2AF|0x1000|05:007000|Luigi’s billboard (right half)|
+|0F02A2B0|0x66C220|0x2D2|0x1000|05:008000|Mario Star billboard (left half)|
+|0F02A584|0x66C4F4|0x2B1|0x1000|05:009000|Mario Star billboard (right half)|
+|0F02A984|0x66C8F4|0x1A1|0x800|05:00A000|Hat logo|
+|0F02C0F8|0x66E068|0x2A6|0x1000|05:00A800|Nintendo billboard (left half)|
+|0F02C3A0|0x66E310|0x2F7|0x1000|05:00B800|Nintendo billboard (right half)|
+|0F02EB58|0x670AC8|0xFBF|0x1000|05:00C800|Audience|
+|0F0323E4|0x674354|0x46F|0x800|05:00D800|Brick|
+|0F03370C|0x67567C|0x300|0x1000|05:00E000|Road|
+|0F034758|0x6766C8|0x338|0x1000|05:00F000|Road with finish line|
+|0F039A40|0x67B9B0|0x225|0x800|05:010000|Dirt|
+|0F04AF40|0x68CEB0|0x4DF|0x1000|05:010800|Yoshi billboard (left half)|
+|0F04B420|0x68D390|0x4A1|0x1000|05:011800|Yoshi billboard (right half)|
+|0F000000|0x641F70|0x38C|0x1000|05:012800|Shot billboard (left half)|
+|0F00038C|0x6422FC|0x247|0x1000|05:013800|Shot billboard (right half)|
+|0F0229E0|0x664950|0x360|0x1000|05:014800|Koopa Air billboard (left half)|
+|0F022D40|0x664CB0|0x304|0x1000|05:015800|Koopa Air billboard (right half)|
+
+
 ### Segment 7:
 See [[Mario Raceway (U) Segment 7|Mario-Raceway-(U)-Segment-7]]
 
