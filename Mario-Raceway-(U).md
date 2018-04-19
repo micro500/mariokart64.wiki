@@ -47,22 +47,47 @@ ROM       RAM          Opcode     Instruction
 
 ## Final display list order
 The game renders the level in the following order:
+
+1. **070008E8** - Pipe (high poly)
+
+   OR
+  
+   **07002D68** - Pipe (low poly)
+
+1. **07001140** - Big mushroom
 1. **07003508** - Billboard group 2
-2. **07003240** - Billboard group 1 (Luigi's and Koopa Air)
-3. **070014A0** - Audience
-4. Section+Direction display list
-5. **07000450** - Billboard Posts group 2
-6. **07000240** - Billboard Posts group 1
-7. **070000E0** - All fences
-8. **07000160** - Audience flags_
+1. **07003240** - Billboard group 1 (Luigi's and Koopa Air)
+1. **070014A0** - Audience
+1. Section+Direction display list
+1. **07000450** - Billboard Posts group 2
+1. **07000240** - Billboard Posts group 1
+1. **070000E0** - All fences
+1. **07000160** - Audience flags_
+1. Trees
+1. Piranha plants
+1. Rotating signs
 
 All of the segment 7 addresses in that list are hardcoded:
 
-**07003508** - Billboard group 2
+**070008E8** - Pipe (high poly)
 ```
 ROM       RAM          Opcode     Instruction
-0xFBDBC   0x802927AC   3C0F0700:  lui t7, 0x0700
-0xFBDC0   0x802927B0   35EF3508:  ori t7, t7, 0x3508
+0xFA7F8   0x802911E8   3C190700   lui t9, 0x0700
+0xFA7FC   0x802911EC   373908E8   ori t9, t9, 0x08e8
+```
+
+**07002D68** - Pipe (low poly)
+```
+ROM       RAM          Opcode     Instruction
+0xFA81C   0x8029120C   3C0A0700   lui t2, 0x0700
+0xFA820   0x80291210   354A2D68   ori t2, t2, 0x2D68
+```
+
+**07001140** - Big mushroom
+```
+ROM       RAM          Opcode     Instruction
+0xFA7B4   0x802911A4   3C180700   lui t8, 0x0700
+0xFA7B8   0x802911A8   37181140   ori t8, t8, 0x1140
 ```
 
 **07003240** - Billboard group 1 (Luigi's and Koopa Air)
@@ -304,7 +329,9 @@ ROM       RAM          Opcode     Instruction
 ```
 
 ## Pipe
-TODO: High/low poly, how it picks which version, unused(?) capped version
+There are two versions of the pipe included with the level data, a low poly and a high poly version. The low poly version has X sides on the outside and Y on the inside. The high poly version has X sides on the outside and Y sides on the inside. The game chooses which to render when generating the final display list. The function that chooses which pipe to display is located at 0x802911C4 (RAM) (0xFA7D4 (ROM)).
+
+The level data also contains a version of the pipe with the ends capped at 07:006710. This pipe does not appear to ever get rendered.
 
 
 TODO: fix grass/dirt naming
