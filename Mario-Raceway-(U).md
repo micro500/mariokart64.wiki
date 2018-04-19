@@ -188,12 +188,14 @@ ROM        RAM          Opcode     Instruction
 ```
 
 ### Piranha plants
-Piranha plants are rendered from a display list in segment 6. The texture is animated from a bank of textures starting at 0x8021E300. A pointer to this address is located at 0x802BA058. This pointer is hardcoded:
+Piranha plants are rendered from a display list in segment 6. The texture is animated from a bank of textures starting at 0x8021E300 (RAM). A pointer to this address is located at 0x802BA058. This pointer is hardcoded:
 ```
 ROM        RAM          Opcode     Instruction
 0x101A58   0x80298448   3C19802C   lui t9,0x802c
 0x101B7C   0x8029856C   8F39A058   lw t9,-0x5fa8(t9)
 ```
+
+TODO: Find how the texture bank is loaded from rom
 
 The function starting at 0x80298410 (RAM) (0x101A20 (ROM)) seems to decide which texture to show.
 
@@ -238,7 +240,61 @@ ROM       RAM          Opcode     Instruction
 0xFF484   0x80295E74   3C040601:  lui a0, 0x0601
 0xFF48C   0x80295E7C   24849650:  addiu a0, a0, -0x69b0
 ```
-TODO: Document what seg 7 lists are included here and what they are tagged as
+
+|Segment addr|Name|Surface type|Section|
+|---|---|---|---|
+|070017D8|Track 1|1 - Solid (road)|1|
+|07001770|Track 2|1 - Solid (road)|2|
+|070016D8|Track 3|1 - Solid (road)|3|
+|07001668|Track 4|1 - Solid (road)|4|
+|070014C8|Track 5|1 - Solid (road)|5|
+|07001500|Track 6|1 - Solid (road)|6|
+|07001550|Track 7|1 - Solid (road)|7|
+|07001600|Track 8|1 - Solid (road)|8|
+|07001850|Track 9|1 - Solid (road)|9|
+|07001AF8|Track 10|1 - Solid (road)|10|
+|07001A80|Track 11|1 - Solid (road)|11|
+|07001A08|Track 12|1 - Solid (road)|12|
+|07001988|Track 13|1 - Solid (road)|13|
+|07001890|Track 14|1 - Solid (road)|14|
+|070018B8|Track 15|1 - Solid (road)|15|
+|070018E0|Track 16|1 - Solid (road)|16|
+|07001950|Track 17|1 - Solid (road)|17|
+|07001188|Audience top/sides|255 - Solid (walls)|255|
+|07002A28|All brick walls|255 - Solid (walls)|255|
+|070000E0|All fences|255 - Solid (walls)|255|
+|07005218|Grass 1 (high poly)|8 - Grass|1|
+|070050E8|Grass 2 (high poly)|8 - Grass|2|
+|07004F90|Grass 3 (high poly)|8 - Grass|3|
+|07004EE8|Grass 4 (high poly)|8 - Grass|4|
+|07004E20|Grass 5 (high poly)|8 - Grass|5|
+|070052B8|Grass 6 (high poly)|8 - Grass|4|
+|07005608|Grass 7 (high poly)|8 - Grass|4|
+|07005550|Grass 9 (high poly)|8 - Grass|5|
+|070054B0|Grass 11 (high poly)|8 - Grass|6|
+|07005408|Grass 10 (high poly)|8 - Grass|5|
+|07005368|Grass 12 (high poly)|8 - Grass|6|
+|07004D48|Grass 14 (high poly)|8 - Grass|7|
+|070049E8|Grass 17 (high poly)|8 - Grass|7|
+|07004950|Grass 19 (high poly)|8 - Grass|8|
+|07004870|Grass 13 (high poly)|8 - Grass|7|
+|07004780|Grass 16 (high poly)|8 - Grass|7|
+|070046A0|Grass 18 (high poly)|8 - Grass|9|
+|07004AD8|Grass 15 (low poly)|8 - Grass|7|
+|07006198|Grass 20 (high poly)|8 - Grass|10|
+|070060F0|Grass 21 1 (high poly)|8 - Grass|11|
+|070063B0|Grass 25 (high poly)|8 - Grass|12|
+|07005AE0|Grass 27 (high poly)|8 - Grass|13|
+|07005A48|Grass 29 (low poly)|8 - Grass|14|
+|07005970|Grass 30 (high poly)|8 - Grass|15|
+|07005870|Grass 31 (high poly)|8 - Grass|15|
+|07005768|Grass 32 (high poly)|8 - Grass|16|
+|07005BC8|Grass 33 (high poly)|8 - Grass|17|
+|07005ED0|Grass 28 (high poly)|7 - Dirt/offroad|13|
+|07005F88|Grass 23 (high poly)|7 - Dirt/offroad|11|
+|07006068|Grass 21 2 (high poly)|7 - Dirt/offroad|10|
+|07006308|Grass 26 (high poly)|7 - Dirt/offroad|12|
+|07006490|Grass 24 (high poly)|7 - Dirt/offroad|11|
 
 Before processing that table the game processes the display list for the full big mushroom (07:001140). This is hardcoded at
 ```
@@ -251,5 +307,5 @@ ROM       RAM          Opcode     Instruction
 TODO: High/low poly, how it picks which version, unused(?) capped version
 
 
-TODO: Check if the li instructions are actually lui, ori
+TODO: Fix li -> addiu/ori
 
