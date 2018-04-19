@@ -19,6 +19,9 @@ Segment 6 is MIO0 encoded
 |0x9518|0x9570|Object list: piranha plants|
 |0x9570|0x9650|Object list: trees|
 |0x9650|0x97F8|Surface map table|
+
+### Segment 6 Display lists:
+See [[Mario Raceway (U) Segment 6|Mario-Raceway-(U)-Segment-6]]
   
 ### Segment 9:
 
