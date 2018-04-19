@@ -227,6 +227,8 @@ Trees have a display list and vertices contained in segment 6. The texture is lo
 06:006AA8: FD500000 03009000
 ```
 
+The texture gets loaded from ROM in function XXXXXX. See [[Piranha Plants|Mario-Raceway-(U)#piranha-plants]]
+
 The display list draws a rectangle based at the origin. The vertices for this rectangle are located at (06:006A28). That address is coded in the display list:
 ```
 06:006AE0: 0400103F 06006A28
@@ -254,7 +256,21 @@ ROM        RAM          Opcode     Instruction
 0x101B7C   0x8029856C   8F39A058   lw t9,-0x5fa8(t9)
 ```
 
-TODO: Find how the texture bank is loaded from rom
+The texture bank is loaded from rom in the function at 0x8029E3B0 (RAM) (0x1079C0 (ROM)). This function loads 9 textures from rom. Each of the rom pointers is hardcoded.
+
+|Pointer|Rom Addr|Name|
+|---|---|---|
+|0F04F45C|0x6913CC|Tree|
+|0F056408|0x698378|Piranha plant 1|
+|0F05662C|0x69859C|Piranha plant 2|
+|0F05688C|0x6987FC|Piranha plant 3|
+|0F056AD0|0x698A40|Piranha plant 4|
+|0F056CF0|0x698C60|Piranha plant 5|
+|0F056EC8|0x698E38|Piranha plant 6|
+|0F057084|0x698FF4|Piranha plant 7|
+|0F057288|0x6991F8|Piranha plant 8|
+|0F057590|0x699500|Piranha plant 9|
+
 
 The function starting at 0x80298410 (RAM) (0x101A20 (ROM)) seems to decide which texture to show.
 
