@@ -44,14 +44,14 @@ ROM       RAM          Opcode     Instruction
 
 ## Final display list order
 The game renders the level in the following order:
-1. **07003508** (_all_billboards__)
-2. **07003240** (billboard_1and2__)
-3. **070014A0** (Audience__)
+1. **07003508** - Billboard group 2
+2. **07003240** - Billboard group 1 (Luigi's and Koopa Air)
+3. **070014A0** - Audience
 4. Section+Direction display list
-5. **07000450** (Billboards_3_)
-6. **07000240** (Billboards_2_)
-7. **070000E0** (Billboards_1_)
-8. **07000160** (Audience_board__)
+5. **07000450** - Billboard Posts group 2
+6. **07000240** - Billboard Posts group 1
+7. **070000E0** - All fences
+8. **07000160** - Audience flags_
 
 All of the segment 7 addresses in that list are hardcoded:
 
@@ -243,4 +243,3 @@ TODO: High/low poly, how it picks which version, unused(?) capped version
 
 
 TODO: Check if the li instructions are actually lui, ori
-
