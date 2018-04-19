@@ -159,7 +159,7 @@ The sign's main dlist (06:009330) is hardcoded:
 ```
 ROM        RAM          Opcode     Instruction
 0x10C0B4   0x802A2AA4   3C0A0601:  lui t2, 0x0601
-0x10C0B8   0x802A2AA8   254A9330:  ori t2, t2, 0x9330
+0x10C0B8   0x802A2AA8   254A9330:  addiu t2, t2, -0x6cd0
 ```
 
 ### Trees
@@ -213,7 +213,7 @@ The segment address for where to find the plants's display list (06006990) is ha
 ```
 ROM        RAM          Opcode     Instruction
 0x101C78   0x80298668   3C0F0600:  lui t7, 0x0600
-0x101C7C   0x8029866C   25EF6990:  ori t7, t7, 0x6990
+0x101C7C   0x8029866C   25EF6990:  addiu t7, t7, 0x6990
 ```
 
 Segment 6 also has a list of coordinates of where to put the plants in the level. The segment address for this list (06:009518) is hardcoded:
@@ -300,12 +300,11 @@ Before processing that table the game processes the display list for the full bi
 ```
 ROM       RAM          Opcode     Instruction
 0xFF44C   0x80295E3C   3C040700:  lui a0, 0x0700
-0xFF454   0x80295E44   34841140:  addiu a0, a0, 0x1140
+0xFF454   0x80295E44   34841140:  ori a0, a0, 0x1140
 ```
 
 ## Pipe
 TODO: High/low poly, how it picks which version, unused(?) capped version
 
 
-TODO: Fix li -> addiu/ori
-
+TODO: fix grass/dirt naming
