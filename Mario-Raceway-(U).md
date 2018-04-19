@@ -55,49 +55,49 @@ The game renders the level in the following order:
 
 All of the segment 7 addresses in that list are hardcoded:
 
-**07003508** (_all_billboards__)
+**07003508** - Billboard group 2
 ```
 ROM       RAM          Opcode     Instruction
 0xFBDBC   0x802927AC   3C0F0700:  lui t7, 0x0700
 0xFBDC0   0x802927B0   35EF3508:  ori t7, t7, 0x3508
 ```
 
-**07003240** (billboard_1and2__)
+**07003240** - Billboard group 1 (Luigi's and Koopa Air)
 ```
 ROM       RAM          Opcode     Instruction
 0xFBDDC   0x802927CC   3C0C0700:  lui t4, 0x0700
 0xFBDE0   0x802927D0   358C3240:  ori t4, t4, 0x3240
 ```
 
-**070014A0** (Audience__)
+**070014A0** - Audience
 ```
 ROM       RAM          Opcode     Instruction
 0xFBDFC   0x802927EC   3C0F0700:  lui t7, 0x0700
 0xFBE00   0x802927F0   35EF14A0:  ori t7, t7, 0x14A0
 ```
 
-**07000450** (Billboards_3_)
+**07000450** - Billboard Posts group 2
 ```
 ROM       RAM          Opcode     Instruction
 0xFBE88   0x80292878   3C0E0700:  lui t6, 0x0700
 0xFBE8C   0x8029287C   35CE0450:  ori t6, t6, 0x0450
 ```
 
-**07000240** (Billboards_2_)
+**07000240** - Billboard Posts group 1
 ```
 ROM       RAM          Opcode     Instruction
 0xFBEA8   0x80292898   3C190700:  lui t9, 0x0700
 0xFBEAC   0x8029289C   37390240:  ori t9, t9, 0x0240
 ```
 
-**070000E0** (Billboards_1_)
+**070000E0** - All fences
 ```
 ROM       RAM          Opcode     Instruction
 0xFBECC   0x802928BC   3C180700:  lui t8, 0x0700
 0xFBEE4   0x802928D4   371800E0:  ori t8, t8, 0x00E0
 ```
 
-**07000160** (Audience_board__)
+**07000160** - Audience flags_
 ```
 ROM       RAM          Opcode     Instruction
 0xFBF00   0x802928F0   3C0D0700:  lui t5, 0x0700
@@ -243,3 +243,4 @@ TODO: High/low poly, how it picks which version, unused(?) capped version
 
 
 TODO: Check if the li instructions are actually lui, ori
+
