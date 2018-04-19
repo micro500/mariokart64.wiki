@@ -188,7 +188,16 @@ ROM        RAM          Opcode     Instruction
 ```
 
 ### Piranha plants
-Piranha plants are rendered from a display list in segment 6. The texture is animated from a bank of textures starting at (XXXXX). The textures are in the YYYY format which require a palette. This palette is loaded from segment 6. The segment address for the palette (06:006750) is coded in the dlist:
+Piranha plants are rendered from a display list in segment 6. The texture is animated from a bank of textures starting at 0x8021E300. A pointer to this address is located at 0x802BA058. This pointer is hardcoded:
+```
+ROM        RAM          Opcode     Instruction
+0x101A58   0x80298448   3C19802C   lui t9,0x802c
+0x101B7C   0x8029856C   8F39A058   lw t9,-0x5fa8(t9)
+```
+
+The function starting at 0x80298410 (RAM) (0x101A20 (ROM)) seems to decide which texture to show.
+
+The textures are 32x64 and stored in the CI8 format. Each texture only represents half of the piranha plant which gets mirrored to display the full plant. The CI8 format requires a palette which gets loaded from segment 6. The segment address for the palette (06:006750) is coded in the dlist:
 ```
 06:0069D8: FD100000 06006750
 ```
@@ -211,9 +220,6 @@ ROM        RAM          Opcode     Instruction
 0x1071D8   0x8029DBC8   3C040601:  lui a0, 0x0601
 0x1071E0   0x8029DBD0   24849518:  addiu a0, a0, -0x6ae8
 ```
-
-
-TODO: Where is the texture hardcoded, where is the timer? where does it choose the final texture,
 
 ### Item boxes
 Segment 6 has a list of coordinates of where to put the item boxes in the level. The segment address for this list (06:009498) is hardcoded:
