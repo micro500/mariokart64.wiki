@@ -338,38 +338,38 @@ ROM       RAM          Opcode     Instruction
 |07001188|Audience top/sides|255 - Solid (walls)|255|
 |07002A28|All brick walls|255 - Solid (walls)|255|
 |070000E0|All fences|255 - Solid (walls)|255|
-|07005218|Grass 1 (high poly)|8 - Grass|1|
-|070050E8|Grass 2 (high poly)|8 - Grass|2|
-|07004F90|Grass 3 (high poly)|8 - Grass|3|
-|07004EE8|Grass 4 (high poly)|8 - Grass|4|
-|07004E20|Grass 5 (high poly)|8 - Grass|5|
-|070052B8|Grass 6 (high poly)|8 - Grass|4|
-|07005608|Grass 7 (high poly)|8 - Grass|4|
-|07005550|Grass 9 (high poly)|8 - Grass|5|
-|070054B0|Grass 11 (high poly)|8 - Grass|6|
-|07005408|Grass 10 (high poly)|8 - Grass|5|
-|07005368|Grass 12 (high poly)|8 - Grass|6|
-|07004D48|Grass 14 (high poly)|8 - Grass|7|
-|070049E8|Grass 17 (high poly)|8 - Grass|7|
-|07004950|Grass 19 (high poly)|8 - Grass|8|
-|07004870|Grass 13 (high poly)|8 - Grass|7|
-|07004780|Grass 16 (high poly)|8 - Grass|7|
-|070046A0|Grass 18 (high poly)|8 - Grass|9|
-|07004AD8|Grass 15 (low poly)|8 - Grass|7|
-|07006198|Grass 20 (high poly)|8 - Grass|10|
-|070060F0|Grass 21 1 (high poly)|8 - Grass|11|
-|070063B0|Grass 25 (high poly)|8 - Grass|12|
-|07005AE0|Grass 27 (high poly)|8 - Grass|13|
-|07005A48|Grass 29 (low poly)|8 - Grass|14|
-|07005970|Grass 30 (high poly)|8 - Grass|15|
-|07005870|Grass 31 (high poly)|8 - Grass|15|
-|07005768|Grass 32 (high poly)|8 - Grass|16|
-|07005BC8|Grass 33 (high poly)|8 - Grass|17|
-|07005ED0|Grass 28 (high poly)|7 - Dirt/offroad|13|
-|07005F88|Grass 23 (high poly)|7 - Dirt/offroad|11|
-|07006068|Grass 21 2 (high poly)|7 - Dirt/offroad|10|
-|07006308|Grass 26 (high poly)|7 - Dirt/offroad|12|
-|07006490|Grass 24 (high poly)|7 - Dirt/offroad|11|
+|07005218|Yellow grass (high poly)|8 - Grass|1|
+|070050E8|Yellow grass (high poly)|8 - Grass|2|
+|07004F90|Stripped grass (high poly)|8 - Grass|3|
+|07004EE8|Yellow grass (high poly)|8 - Grass|4|
+|07004E20|Stripped grass (high poly)|8 - Grass|5|
+|070052B8|Yellow grass (high poly)|8 - Grass|4|
+|07005608|Yellow grass (high poly)|8 - Grass|4|
+|07005550|Stripped grass (high poly)|8 - Grass|5|
+|070054B0|Stripped grass (high poly)|8 - Grass|6|
+|07005408|Yellow grass (high poly)|8 - Grass|5|
+|07005368|Yellow grass (high poly)|8 - Grass|6|
+|07004D48|Yellow grass (high poly)|8 - Grass|7|
+|070049E8|Yellow grass (high poly)|8 - Grass|7|
+|07004950|Yellow grass (high poly)|8 - Grass|8|
+|07004870|Stripped grass (high poly)|8 - Grass|7|
+|07004780|Stripped grass (high poly)|8 - Grass|7|
+|070046A0|Yellow grass (high poly)|8 - Grass|9|
+|07004AD8|Stripped grass |8 - Grass|7|
+|07006198|Yellow grass (high poly)|8 - Grass|10|
+|070060F0|Yellow grass (high poly)|8 - Grass|11|
+|070063B0|Yellow grass (high poly)|8 - Grass|12|
+|07005AE0|Yellow grass (high poly)|8 - Grass|13|
+|07005A48|Yellow grass (high poly)|8 - Grass|14|
+|07005970|Yellow grass (high poly)|8 - Grass|15|
+|07005870|Yellow grass (high poly)|8 - Grass|15|
+|07005768|Yellow grass (high poly)|8 - Grass|16|
+|07005BC8|Yellow grass (high poly)|8 - Grass|17|
+|07005ED0|Dirt (high poly)|7 - Dirt/offroad|13|
+|07005F88|Dirt (high poly)|7 - Dirt/offroad|11|
+|07006068|Yellow grass (high poly)|7 - Dirt/offroad|10|
+|07006308|Dirt (high poly)|7 - Dirt/offroad|12|
+|07006490|Dirt (high poly)|7 - Dirt/offroad|11|
 
 Before processing that table the game processes the display list for the full big mushroom (07:001140). This is hardcoded at
 ```
@@ -382,6 +382,3 @@ ROM       RAM          Opcode     Instruction
 There are two versions of the pipe included with the level data, a low poly and a high poly version. The low poly version has X sides on the outside and Y on the inside. The high poly version has X sides on the outside and Y sides on the inside. The game chooses which to render when generating the final display list. The function that chooses which pipe to display is located at 0x802911C4 (RAM) (0xFA7D4 (ROM)).
 
 The level data also contains a version of the pipe with the ends capped at 07:006710. This pipe does not appear to ever get rendered.
-
-
-TODO: fix grass/dirt naming
