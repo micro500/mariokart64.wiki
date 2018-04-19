@@ -4,7 +4,8 @@ Segment 9 is not MIO0 encoded
 
 |Start|End|Description|
 |---|---|---|
-
+|0x0000|0x0150|Texture file list|
+|0x0150|0x02D0|Section+direction table|
 
 |Pointer|Rom addr|File size|Texture size|Seg5 Addr|Name|
 |---|---|---|---|---|---|
