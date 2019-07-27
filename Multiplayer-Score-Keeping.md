@@ -1,4 +1,4 @@
-Arrays of 8 bit integers store the scoring for VS and Battle mode.  Here I have documented all these arrays (by Triclon)
+Arrays of 8 bit integers store the scoring for VS and Battle mode.  Here I have documented all these arrays in RAM (by Triclon)
 
 # VS mode score
 
