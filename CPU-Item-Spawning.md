@@ -66,6 +66,6 @@ This counts the number of times the CPU has successfully spawned an item. CPUs c
 
 ### Other notes
 
-CPUs can not spawn an item too near to the beginning of the race, and this distance is different per player. The CPU's path value must be greater than (player_id * 20) + 100, so 120 for player 1, and 260 for player 8.
+CPUs can not spawn an item too near to the beginning of the race, and this distance is different per player. The CPU's path value must be greater than (player_id * 20) + 100, so 120 for player 2, and 240 for player 8.
 
 CPUs can not spawn an item if they are on their 4th lap or higher.
