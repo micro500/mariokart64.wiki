@@ -70,6 +70,19 @@ CPUs can not spawn an item too near to the beginning of the race, and this dista
 
 CPUs can not spawn an item if they are on their 4th lap or higher.
 
+### Useful links
+
+Item Probability Tables
+
+https://docs.google.com/spreadsheets/d/1rQjYBQdrK8RI6801io_7D0tShweqjDMWyuwCn46oMyE/edit?usp=sharing
+
+https://web.archive.org/web/20170620213131/http://origami64.net/showthread.php?tid=47
+	
+	
+Random item query function	
+
+https://github.com/abitalive/MarioKart64/blob/master/Notes/item_rng.txt
+
 ### CPU item select function
 
 The following function takes the results from the random item generator function (https://github.com/abitalive/MarioKart64/blob/master/Notes/item_rng.txt), finds the corresponding CPU item state, and  stores the value for the state in $V0 for the CPU Item Struct above.
@@ -82,18 +95,18 @@ ROM 	 	 HEX 		ASM
 0x0001B77C	0xAFA40000	SW $A0,0($SP) 	//Store word  $A0 into memory location stored in stack, not sure what this does exactly, seems to not affect any of the rest of the code
 0x0001B780	0x10200012	BEQ $ZERO,$AT,0x8001B7CC 	//IF $AT > 0000F it would seem this branch occurs. I'm going to assume this is a sanity to check to make sure an item value is stored in $AT
 			
-//Grab memory address that stores offset to item value, apprently these are 32 bit values since they are spaced apart by 4 bytes each			
+//Grab memory address for jump table (see below)	
 0x0001B784	0x2402FFFF	ADDIU $V0,$ZERO,-1 	//Set $V0 = 0xFFFF, e.g. -1, it seems -1 means no item at all, looks like this initializes $V0 for storing the item value
 0x0001B788	0x000E7080	SLL $T6,$T6,2 	//Multiply $T6 by 4
 0x0001B78C	0x3C01800F	LUI $AT0X800F 	//$AT = 0x800F($T6)
 0x0001B790	0x002E0821	ADDU $AT,$AT,$T6	//$AT = $AT + $T6 (unsigned)
 			
-Load offset to item into $T6 and then jump there, is there a table stored at  0xD3C8($AT)?			
-0x0001B794	0x8C2ED3C8	LW $T6,0xD3C8($AT)	//Load word from 0xD3C8($AT) into $T6, this will be the offset for the jump (2==
+//Load offset to item into $T6 from jump table (see below) and then jump there
+0x0001B794	0x8C2ED3C8	LW $T6,0xD3C8($AT)	//Load word from 0xD3C8($AT) into $T6, this will be the offset for the jump
 0x0001B798	0x01C00008	JR $T6	//Jump to one of the branches below
 0x0001B79C	0x00000000	SLL $ZERO,$ZERO,0	//NOP,  NOTE: Putting ADDIU command in here for $V0 pre-empts the CPU firing nothing and makes the CPU fire something instead when it would normally fire nothing
 			
-//Grab item value based on offset stored in $T6 and store item value in $V0,  then jump to end of case statement (note the line after each branch will execute due to branch delays slots), $V0 is the item that the CPU will fire			
+//Grab item state value based on offset stored in $T6 from the jump table below and store item state value in $V0,  then jump to end of (note the line after each branch will execute due to branch delays slots), $V0 stores the item state value for the item that the CPU will fire			
 0x0001B7A0	0x1000000A	BEQ $ZERO,$ZERO,0x8001B7CC	//$V0 = 0xD (Fake Item Box)
 0x0001B7A4	0x2402000D	ADDIU $V0,$ZERO,13	
 0x0001B7A8	0x10000008	BEQ $ZERO,$ZERO,0x8001B7CC	//$V0 = 0x1B (Ghost)
@@ -111,4 +124,75 @@ Load offset to item into $T6 and then jump there, is there a table stored at  0x
 0x0001B7D0	0x00000000	SLL $ZERO,$ZERO,0  	//NOP, You can replace this NOP with something that sets $V0 to make CPUs use whatever item you desire (see my CPU item modifier gameshark code)
 0x0001B7D4	0xA4A20000	SH $V0,0($A1)	//If $V0 >= 0, store $V0 in memory location that is defined in $A1 
 0x0001B7D8	0x03E00008	JR $RA	//Function is now done, jump back 
+```
+
+$T6 jump table
+
+```
+// t6 = index in jump table
+// index * 4
+0001ab88  000e7080   sll     $t6, $t6, 2
+
+// Access 0x800ED3C8 + (index * 4)
+// Jump table starts at 0x800ED3C8
+0001ab8c  3c01800f   lui     $at, 0x800f  {0x800f0000}
+0001ab90  002e0821   addu    $at, $at, $t6
+0001ab94  8c2ed3c8   lw      $t6, -0x2c38($at)
+// Jump to the address found there
+0001ab98  01c00008   jr      $t6
+0001ab9c  00000000   nop     
+
+// Data at 0x800ED3C8
+8001abb0
+8001abcc
+8001abcc
+8001abcc
+8001abcc
+8001abcc
+8001abcc
+8001abb8
+8001aba0
+8001abc0
+8001aba8
+8001abc8
+8001abcc
+8001abcc
+8001abcc
+8001acac
+8001ad64
+8001af34
+8001afd8
+8001b4ac
+8001b528
+8001b5b8
+8001b630
+8001b6ac
+8001b738
+8001b7bc
+8001b838
+8001b90c
+8001ba38
+8001ba98
+8001bb30
+8001be30
+8001be30
+8001be30
+8001be30
+8001be30
+8001be30
+8001bc28
+8001bc64
+8001be30
+8001bc8c
+8001bcbc
+8001bce0
+8001bd10
+8001bd34
+8001bd60
+8001bd94
+8001bdc8
+8001bde4
+8001b0ec
+8001b2c4
+8001b3b4
 ```
