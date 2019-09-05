@@ -258,7 +258,7 @@ Custom CPU item select function.  This replaces the game's CPU item select funct
 | J 0x1ABCC	| 08006AF3	| Jump back to 0x8001ABCC |
 | NOP	| 00000000	| | 
 
-#### Gameshark codes
+### Gameshark codes
 
 The following gameshark codes work for the USA/NTSC version of Mario Kart 64
 
