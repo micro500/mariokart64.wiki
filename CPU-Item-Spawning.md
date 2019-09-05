@@ -257,3 +257,49 @@ Custom CPU item select function.  This replaces the game's CPU item select funct
 | ORI $V0 $ZERO 0x001D	| 3402001D	| Else, single mushroom (replaces triple and golden mushrooms) |
 | J 0x1ABCC	| 08006AF3	| Jump back to 0x8001ABCC |
 | NOP	| 00000000	| | 
+
+#### Gameshark codes
+
+The following gameshark codes work for the USA/NTSC version of Mario Kart 64
+
+CPUs endlessly spawn items galore.  By Triclon.
+```
+8101ACE0 2400
+8101ACF0 2400
+8101AD08 2400
+8101AD20 2400
+```
+
+CPU Racers Never Use Items.  By Parasyte.
+```
+8101ACF0 1000
+```
+
+
+CPUs only use item ????.  By Triclon.
+```
+8101ABD0 2402
+8101ABD2 ????
+
+???? = 
+0001 = Single Banana
+0004 = Green shell
+0007 = Red Shell
+000A = Multibanana
+000D = Fake item box
+0016 = Lightning
+0019 = Star
+001B = Ghost
+001D = Single Mushroom
+001E = Some other mushroom (double mushroom?)
+001F = Some other mushroom (triple mushroom?)
+0020 = Some other mushroom (golden mushroom?)
+0021 = Some other mushroom (???)
+0022 = Single banana thrown forward
+```
+
+CPUs can fire green shells.  Not as good as the rom patch above, but it works.  By Triclon.
+```
+8101AB9C 2402
+8101AB9E 0004
+```
