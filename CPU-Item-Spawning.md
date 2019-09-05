@@ -69,3 +69,46 @@ This counts the number of times the CPU has successfully spawned an item. CPUs c
 CPUs can not spawn an item too near to the beginning of the race, and this distance is different per player. The CPU's path value must be greater than (player_id * 20) + 100, so 120 for player 2, and 240 for player 8.
 
 CPUs can not spawn an item if they are on their 4th lap or higher.
+
+### CPU item select function
+
+The following function takes the results from the random item generator function (https://github.com/abitalive/MarioKart64/blob/master/Notes/item_rng.txt), finds the corresponding CPU item state, and  stores the value for the state in $V0 for the CPU Item Struct above.
+
+```
+ROM 	 	 HEX 		ASM
+//Some kind of check (has a valid item been selected by the item RNG?)			
+0x0001B774	0x24CEFFFF	ADDIU $T6,$A2,0xFFFF	//CPU item spawning function jumps here from JAL 0x1AB74), $T6 = $A2 + 0x0000FFFF, it looks like this might be zeroing out the lower 16 bits?
+0x0001B778	0x2DC1000F	SLTIU $AT,$T6,15 	//$AT = ($T6 < 0x000F), is this a check if $T6 is storing an item?
+0x0001B77C	0xAFA40000	SW $A0,0($SP) 	//Store word  $A0 into memory location stored in stack, not sure what this does exactly, seems to not affect any of the rest of the code
+0x0001B780	0x10200012	BEQ $ZERO,$AT,0x8001B7CC 	//IF $AT > 0000F it would seem this branch occurs. I'm going to assume this is a sanity to check to make sure an item value is stored in $AT
+			
+//Grab memory address that stores offset to item value, apprently these are 32 bit values since they are spaced apart by 4 bytes each			
+0x0001B784	0x2402FFFF	ADDIU $V0,$ZERO,-1 	//Set $V0 = 0xFFFF, e.g. -1, it seems -1 means no item at all, looks like this initializes $V0 for storing the item value
+0x0001B788	0x000E7080	SLL $T6,$T6,2 	//Multiply $T6 by 4
+0x0001B78C	0x3C01800F	LUI $AT0X800F 	//$AT = 0x800F($T6)
+0x0001B790	0x002E0821	ADDU $AT,$AT,$T6	//$AT = $AT + $T6 (unsigned)
+			
+Load offset to item into $T6 and then jump there, is there a table stored at  0xD3C8($AT)?			
+0x0001B794	0x8C2ED3C8	LW $T6,0xD3C8($AT)	//Load word from 0xD3C8($AT) into $T6, this will be the offset for the jump (2==
+0x0001B798	0x01C00008	JR $T6	//Jump to one of the branches below
+0x0001B79C	0x00000000	SLL $ZERO,$ZERO,0	//NOP,  NOTE: Putting ADDIU command in here for $V0 pre-empts the CPU firing nothing and makes the CPU fire something instead when it would normally fire nothing
+			
+//Grab item value based on offset stored in $T6 and store item value in $V0,  then jump to end of case statement (note the line after each branch will execute due to branch delays slots), $V0 is the item that the CPU will fire			
+0x0001B7A0	0x1000000A	BEQ $ZERO,$ZERO,0x8001B7CC	//$V0 = 0xD (Fake Item Box)
+0x0001B7A4	0x2402000D	ADDIU $V0,$ZERO,13	
+0x0001B7A8	0x10000008	BEQ $ZERO,$ZERO,0x8001B7CC	//$V0 = 0x1B (Ghost)
+0x0001B7AC	0x2402001B	ADDIU $V0,$ZERO,27	
+0x0001B7B0	0x10000006	BEQ $ZERO,$ZERO,0x8001B7CC	//$V0 = 0x1 (Single Banana)
+0x0001B7B4	0x24020001	ADDIU $V0,$ZERO,1	
+0x0001B7B8	0x10000004	BEQ $ZERO,$ZERO,0x8001B7CC	//$V0 = 0x16 (Lightning)
+0x0001B7BC	0x24020016	ADDIU $V0,$ZERO,22	
+0x0001B7C0	0x10000002	BEQ $ZERO,$ZERO,0x8001B7CC	//$V0 = 0x19 (Star)
+0x0001B7C4	0x24020019	ADDIU $V0,$ZERO,25	
+0x0001B7C8	0x2402001D	ADDIU $V0,$ZERO,29	//$V0 = 0x1D (Single Mushroom)
+			
+//If an item has been loaded into $V0, store it to ram (location defined in $A1), then return to previous function			
+0x0001B7CC	0x04400002	BLTZ $V0,0x2	//All the above branches jump here, IF $V0 < 0 (no item from the above switch statement, skip the next two lines
+0x0001B7D0	0x00000000	SLL $ZERO,$ZERO,0  	//NOP, You can replace this NOP with something that sets $V0 to make CPUs use whatever item you desire (see my CPU item modifier gameshark code)
+0x0001B7D4	0xA4A20000	SH $V0,0($A1)	//If $V0 >= 0, store $V0 in memory location that is defined in $A1 
+0x0001B7D8	0x03E00008	JR $RA	//Function is now done, jump back 
+```
