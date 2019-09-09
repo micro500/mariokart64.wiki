@@ -4,13 +4,13 @@ A structure located at 0x801642D8 ((U) RAM) holds the relevant data. Entries are
 |Offset|Size|Description|
 |---|---|---|
 |0x0|h|CPU Item State|
-|0x2|h|???|
+|0x2|h|Object ID|
 |0x4|h|Frame Counter|
 |0x6|h|Spawn Counter|
 |0x8|h|???|
 |0xA|?|???|
 |0xC|?|???|
-|0xE|h|???|
+|0xE|h|Timer Maximum|
 
 Item state has 37 possible values, each with a different handler function.
 
